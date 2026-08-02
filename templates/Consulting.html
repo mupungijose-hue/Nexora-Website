@@ -1,0 +1,82 @@
+<link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"><link href="{{ url_for('static', filename='assets/css/service-pages.css') }}" rel="stylesheet">{% include 'service_header.html' %}<section id="consulting" class="service-details section">
+
+  <div class="container">
+
+    <div class="section-title text-center">
+      <h1>IT Consulting & Digital Transformation</h1>
+      <p>
+        We help organizations modernize technology, optimize processes, and implement strategies that drive innovation and growth.
+      </p>
+    </div>
+
+    {% include 'service_gallery_block.html' %}
+
+    <div class="service-block">
+      <h2>Overview</h2>
+      <p>
+        Nexora Technologies partners with organizations to create technology strategies that improve efficiency, accelerate innovation, and enable long-term growth.
+      </p>
+    </div>
+
+    <div class="service-block">
+      <h2>What We Do</h2>
+
+      <div class="row g-4">
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>IT Strategy & Planning</h4>
+            <p>Technology Roadmaps, Digital Strategy Development, IT Assessments.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Digital Transformation</h4>
+            <p>Business Process Modernization, Workflow Optimization, Technology Adoption.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Cloud Transformation</h4>
+            <p>Cloud Migration Strategies, Infrastructure Modernization, Hybrid Cloud Solutions.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Business Process Consulting</h4>
+            <p>Process Analysis, Automation Opportunities, Operational Optimization.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Industries Served</h2>
+
+      <div class="industry-grid">
+        <div>Education</div>
+        <div>Healthcare</div>
+        <div>Financial Services</div>
+        <div>Government</div>
+        <div>SMEs</div>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Business Benefits</h2>
+
+      <ul class="benefits-list">
+        <li>Increased efficiency</li>
+        <li>Faster innovation</li>
+        <li>Reduced costs</li>
+        <li>Improved competitiveness</li>
+      </ul>
+    </div>
+
+  </div>
+
+{% include 'service_extras.html' %}

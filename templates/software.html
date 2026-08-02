@@ -1,0 +1,91 @@
+<link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"><link href="{{ url_for('static', filename='assets/css/service-pages.css') }}" rel="stylesheet">{% include 'service_header.html' %}<section id="software-development" class="service-details section">
+
+  <div class="container">
+
+    <div class="section-title text-center">
+      <h1>Software Development</h1>
+      <p>
+        Nexora Technologies develops scalable, secure, and high-performance software solutions that help organizations improve efficiency and achieve their digital transformation goals.
+      </p>
+    </div>
+
+    {% include 'service_gallery_block.html' %}
+
+    <div class="service-block">
+      <h2>Overview</h2>
+      <p>
+        We design, build, and maintain modern software solutions tailored to your business requirements. Our team focuses on creating secure, scalable, and user-friendly applications that drive growth and operational excellence.
+      </p>
+    </div>
+
+    <div class="service-block">
+      <h2>What We Do</h2>
+
+      <div class="row g-4">
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Web Development</h4>
+            <p>Corporate Websites, Enterprise Portals, SaaS Platforms, E-Commerce Solutions, Progressive Web Applications.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Mobile Development</h4>
+            <p>Android Applications, Cross-Platform Applications, Business Productivity Apps.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Enterprise Systems</h4>
+            <p>CRM Solutions, ERP Systems, Inventory Management, Human Resource Management Systems.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>API & Integration Services</h4>
+            <p>Third-Party Integrations, Payment Gateways, Cloud Integrations, Enterprise APIs.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Database Solutions</h4>
+            <p>Database Design, Performance Optimization, Data Migration.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Technologies We Use</h2>
+      <div class="tech-stack">
+        <span>Python</span>
+        <span>Flask</span>
+        <span>Django</span>
+        <span>React</span>
+        <span>JavaScript</span>
+        <span>Node.js</span>
+        <span>PostgreSQL</span>
+        <span>MySQL</span>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Business Benefits</h2>
+      <ul class="benefits-list">
+        <li>Scalable solutions</li>
+        <li>Improved operational efficiency</li>
+        <li>Enhanced customer experiences</li>
+        <li>Secure architecture</li>
+        <li>Future-ready systems</li>
+      </ul>
+    </div>
+
+  </div>
+
+{% include 'service_extras.html' %}

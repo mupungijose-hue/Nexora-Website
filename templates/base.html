@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Nexora Admin{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">N</span><span>Nexora <small>ADMIN PORTAL</small></span></a>
+    <nav>
+      <p class="nav-label">MAIN MENU</p>
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
+      <p class="nav-label">CONTENT</p>
+      <a class="{{ 'active' if request.view_args and request.view_args.get('entity') == 'services' else '' }}" href="{{ url_for('entity_list', entity='services') }}"><i class="bi bi-stars"></i>Services</a>
+      <a class="{{ 'active' if request.view_args and request.view_args.get('entity') == 'projects' else '' }}" href="{{ url_for('entity_list', entity='projects') }}"><i class="bi bi-briefcase-fill"></i>Portfolio</a>
+      <a class="{{ 'active' if request.view_args and request.view_args.get('entity') == 'posts' else '' }}" href="{{ url_for('entity_list', entity='posts') }}"><i class="bi bi-journal-text"></i>Blog posts</a>
+      <a class="{{ 'active' if request.view_args and request.view_args.get('entity') == 'team' else '' }}" href="{{ url_for('entity_list', entity='team') }}"><i class="bi bi-people"></i>Team</a>
+      <a class="{{ 'active' if request.view_args and request.view_args.get('entity') == 'testimonials' else '' }}" href="{{ url_for('entity_list', entity='testimonials') }}"><i class="bi bi-chat-quote"></i>Testimonials</a>
+      <a class="{{ 'active' if request.endpoint == 'service_gallery' else '' }}" href="{{ url_for('service_gallery') }}"><i class="bi bi-images"></i>Service galleries</a>
+      <a class="{{ 'active' if request.endpoint == 'brand_settings' else '' }}" href="{{ url_for('brand_settings') }}"><i class="bi bi-palette"></i>Brand logo</a>
+      <p class="nav-label">LEADS</p>
+      <a class="{{ 'active' if request.endpoint == 'messages' else '' }}" href="{{ url_for('messages') }}"><i class="bi bi-envelope-fill"></i>Contact messages</a>
+      <p class="nav-label">SETTINGS</p>
+      <a class="{{ 'active' if request.endpoint == 'admins' else '' }}" href="{{ url_for('admins') }}"><i class="bi bi-people-fill"></i>Admin users</a>
+    </nav>
+    <div class="sidebar-bottom"><a href="{{ url_for('public_website') }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i>View website</a><a class="logout" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i>Logout</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">NEXORA TECHNOLOGIES</p><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="admin"><a href="{{ url_for('public_website') }}" target="_blank" style="padding:10px 13px;border-radius:10px;background:#e6eeff;color:#2459d5;text-decoration:none;font-size:12px;font-weight:800"><i class="bi bi-box-arrow-up-right"></i> View website</a><a href="{{ url_for('logout') }}" style="padding:10px 13px;border-radius:10px;background:#fff0f1;color:#be3c4a;text-decoration:none;font-size:12px;font-weight:800"><i class="bi bi-box-arrow-right"></i> Logout</a><span>{{ session.get('admin_name', 'Admin') }}</span><b>{{ session.get('admin_name', 'A')[0] }}</b></div></header>
+    {% with alerts = get_flashed_messages(with_categories=true) %}{% if alerts %}<div class="alerts">{% for category, message in alerts %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

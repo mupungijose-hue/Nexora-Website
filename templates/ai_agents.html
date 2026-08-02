@@ -1,0 +1,84 @@
+<link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"><link href="{{ url_for('static', filename='assets/css/service-pages.css') }}" rel="stylesheet">{% include 'service_header.html' %}<section id="ai-agents" class="service-details section">
+
+  <div class="container">
+
+    <div class="section-title text-center">
+      <h1>AI Agents & Business Automation</h1>
+      <p>
+        We design intelligent AI agents that function as digital team members, automating business processes and enhancing operational efficiency.
+      </p>
+    </div>
+
+    {% include 'service_gallery_block.html' %}
+
+    <div class="service-block">
+      <h2>Overview</h2>
+      <p>
+        Our AI agents work around the clock to automate workflows, process information, support teams, and improve productivity across departments.
+      </p>
+    </div>
+
+    <div class="service-block">
+      <h2>What We Do</h2>
+
+      <div class="row g-4">
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Customer Service AI Agents</h4>
+            <p>AI Chatbots, Virtual Assistants, Customer Support Automation.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Internal Business Agents</h4>
+            <p>HR Assistants, Knowledge Management Assistants, IT Helpdesk Agents.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Workflow Automation</h4>
+            <p>Invoice Processing, Email Automation, Lead Management, CRM Automation.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Multi-Agent Systems</h4>
+            <p>Collaborative AI Agents, Task Orchestration, Autonomous Business Processes.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Technologies We Use</h2>
+
+      <div class="tech-stack">
+        <span>OpenAI</span>
+        <span>CrewAI</span>
+        <span>LangGraph</span>
+        <span>Dify AI</span>
+        <span>N8N</span>
+        <span>Zapier</span>
+        <span>Make</span>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Business Benefits</h2>
+
+      <ul class="benefits-list">
+        <li>24/7 operations</li>
+        <li>Reduced manual workload</li>
+        <li>Faster response times</li>
+        <li>Increased productivity</li>
+      </ul>
+    </div>
+
+  </div>
+
+{% include 'service_extras.html' %}

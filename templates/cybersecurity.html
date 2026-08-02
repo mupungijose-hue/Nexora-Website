@@ -1,0 +1,76 @@
+<link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"><link href="{{ url_for('static', filename='assets/css/service-pages.css') }}" rel="stylesheet">{% include 'service_header.html' %}<section id="cybersecurity" class="service-details section">
+
+  <div class="container">
+
+    <div class="section-title text-center">
+      <h1>Cybersecurity Solutions</h1>
+      <p>
+        We help businesses identify vulnerabilities, strengthen defenses, and protect critical systems against modern cyber threats.
+      </p>
+    </div>
+
+    {% include 'service_gallery_block.html' %}
+
+    <div class="service-block">
+      <h2>Overview</h2>
+      <p>
+        Cyber threats continue to evolve. Nexora Technologies provides comprehensive cybersecurity services that help organizations secure infrastructure, applications, and sensitive business data.
+      </p>
+    </div>
+
+    <div class="service-block">
+      <h2>What We Do</h2>
+
+      <div class="row g-4">
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Security Assessments</h4>
+            <p>Vulnerability Assessments, Risk Assessments, Security Audits.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Penetration Testing</h4>
+            <p>Web Application Testing, Network Security Testing, API Security Testing.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Security Monitoring</h4>
+            <p>Threat Detection, Security Monitoring, Incident Response.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Security Architecture</h4>
+            <p>Zero Trust Architecture, Secure Network Design, Identity & Access Management.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Compliance & Governance</h4>
+            <p>Security Policies, Data Protection Strategies, Regulatory Compliance Support.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Business Benefits</h2>
+      <ul class="benefits-list">
+        <li>Reduced cyber risk</li>
+        <li>Improved compliance</li>
+        <li>Better business continuity</li>
+        <li>Enhanced customer trust</li>
+      </ul>
+    </div>
+
+  </div>
+
+{% include 'service_extras.html' %}

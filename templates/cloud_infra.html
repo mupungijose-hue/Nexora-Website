@@ -1,0 +1,92 @@
+<link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"><link href="{{ url_for('static', filename='assets/css/service-pages.css') }}" rel="stylesheet">{% include 'service_header.html' %}<section id="cloud-infrastructure" class="service-details section">
+
+  <div class="container">
+
+    <div class="section-title text-center">
+      <h1>Cloud & Infrastructure Services</h1>
+      <p>
+        Build secure, scalable, and resilient cloud environments that support business growth and innovation.
+      </p>
+    </div>
+
+    {% include 'service_gallery_block.html' %}
+
+    <div class="service-block">
+      <h2>Overview</h2>
+      <p>
+        We help organizations design, deploy, and manage cloud environments that improve agility, security, and business continuity.
+      </p>
+    </div>
+
+    <div class="service-block">
+      <h2>What We Do</h2>
+
+      <div class="row g-4">
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Cloud Migration</h4>
+            <p>Readiness Assessments, Application Migration, Database Migration.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Cloud Infrastructure</h4>
+            <p>AWS Solutions, Azure Solutions, Hybrid Cloud Architectures.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Infrastructure Management</h4>
+            <p>Server Management, Monitoring & Maintenance, Disaster Recovery.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>DevOps & Automation</h4>
+            <p>CI/CD Pipelines, Infrastructure as Code, Containerization, Monitoring & Observability.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="service-card">
+            <h4>Security & Compliance</h4>
+            <p>Cloud Security Assessments, Access Management, Backup Solutions.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Technologies We Use</h2>
+
+      <div class="tech-stack">
+        <span>AWS</span>
+        <span>Microsoft Azure</span>
+        <span>Docker</span>
+        <span>Kubernetes</span>
+        <span>Terraform</span>
+        <span>GitHub Actions</span>
+        <span>CloudWatch</span>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <h2>Business Benefits</h2>
+
+      <ul class="benefits-list">
+        <li>High availability</li>
+        <li>Scalability</li>
+        <li>Reduced costs</li>
+        <li>Improved security</li>
+        <li>Business continuity</li>
+      </ul>
+    </div>
+
+  </div>
+
+{% include 'service_extras.html' %}

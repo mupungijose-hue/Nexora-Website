@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Brand Logo · Nexora Admin{% endblock %}{% block heading %}Brand Logo{% endblock %}{% block content %}
+<section class="content-head"><div><p class="eyebrow">BRAND SETTINGS</p><h2>Service-page logo</h2><p>Upload one logo to display in the top-left corner of all six service pages.</p></div></section>
+<form class="editor panel" method="post" enctype="multipart/form-data"><label>Logo image{% if logo_url %}<img src="{{ logo_url }}" alt="Current logo" style="max-width:260px;max-height:110px;object-fit:contain;background:#071426;padding:8px;border-radius:8px">{% endif %}<input type="file" name="logo_file" accept="image/png,image/jpeg,image/webp,image/gif" required><small>PNG is recommended. Maximum 5 MB.</small></label><div class="form-actions"><button type="submit">Upload logo <i class="bi bi-upload"></i></button></div></form>
+{% endblock %}
