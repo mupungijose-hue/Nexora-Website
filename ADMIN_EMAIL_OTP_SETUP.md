@@ -1,5 +1,11 @@
-# Admin email OTP setup (staging only until verified)
+# Nexora admin email OTP setup (staging first)
 
-Configure the following private environment variables in Render: `NEXORA_SECRET_KEY` (random 32+ characters), `NEXORA_ADMIN_EMAIL` (real mailbox belonging to the site owner), `NEXORA_SMTP_HOST`, `NEXORA_SMTP_PORT` (587 STARTTLS or 465 SSL), `NEXORA_SMTP_USER`, `NEXORA_SMTP_PASSWORD`, `NEXORA_SMTP_FROM`. The allowed email must already exist in the admins table. The original `admin@nexora.local` placeholder cannot receive email and must not be used. Provision a real administrator securely in the private database before enabling OTP. Never commit SMTP credentials. Persistent database storage is required for OTP counters and account records.
+The requested authorized administrator mailbox is `mupungijose@gmail.com`. Set `NEXORA_ADMIN_EMAIL=mupungijose@gmail.com` as a **Render environment variable**, not as a hardcoded value in application source.
 
-After verification, use `gunicorn otp_entrypoint:app` in a staging deployment. Do not switch the live site until mail delivery, login, lockout, and session checks have passed. The existing default administrator credential seeding in app.py must also be removed before a full production security rollout.
+Configure the following private Render environment variables: `NEXORA_SECRET_KEY` (random 32+ characters), `NEXORA_ADMIN_EMAIL`, `NEXORA_SMTP_HOST`, `NEXORA_SMTP_PORT` (587 STARTTLS or 465 SSL), `NEXORA_SMTP_USER`, `NEXORA_SMTP_PASSWORD`, `NEXORA_SMTP_FROM`. Use a dedicated SMTP account or provider, never a personal account password. Do not commit SMTP secrets.
+
+Before staging, securely back up the private database. Run `python provision_admin_email.py` in a trusted Render shell with `NEXORA_ADMIN_EMAIL` set, only after confirming the database has exactly one expected administrator. The script refuses to modify an unexpected account. The SQLite database must be persistent across deployments.
+
+For staging, use `gunicorn otp_entrypoint:app` after all environment variables are configured. Test actual email delivery, incorrect and expired codes, throttling, authorized versus unauthorized emails, logout, and session handling. Keep the live site on `gunicorn public_root:app` until all checks pass.
+
+Security debt: the original app.py still seeds publicly known default credentials and the old login route exists internally. Remove that seed and verify all security controls before production rollout. Do not merge this branch merely to enable the sidebar.
