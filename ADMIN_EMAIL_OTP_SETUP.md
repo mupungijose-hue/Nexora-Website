@@ -1,0 +1,5 @@
+# Admin email OTP setup (staging only until verified)
+
+Configure the following private environment variables in Render: `NEXORA_SECRET_KEY` (random 32+ characters), `NEXORA_ADMIN_EMAIL` (real mailbox belonging to the site owner), `NEXORA_SMTP_HOST`, `NEXORA_SMTP_PORT` (587 STARTTLS or 465 SSL), `NEXORA_SMTP_USER`, `NEXORA_SMTP_PASSWORD`, `NEXORA_SMTP_FROM`. The allowed email must already exist in the admins table. The original `admin@nexora.local` placeholder cannot receive email and must not be used. Provision a real administrator securely in the private database before enabling OTP. Never commit SMTP credentials. Persistent database storage is required for OTP counters and account records.
+
+After verification, use `gunicorn otp_entrypoint:app` in a staging deployment. Do not switch the live site until mail delivery, login, lockout, and session checks have passed. The existing default administrator credential seeding in app.py must also be removed before a full production security rollout.
