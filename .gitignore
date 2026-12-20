@@ -1,10 +1,8 @@
 instance/*.db
 instance/*.db-*
-*.sqlite
-*.sqlite3
-__pycache__/
-*.py[cod]
+instance/*.sqlite*
 .env
 .env.*
 !.env.example
-static/uploads/
+__pycache__/
+*.py[cod]
