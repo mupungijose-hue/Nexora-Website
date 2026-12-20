@@ -4,6 +4,8 @@ Never use this auto-provisioning procedure for production.
 import os
 import secrets
 import sqlite3
+import socket
+import logging
 from werkzeug.security import check_password_hash, generate_password_hash
 
 key = os.environ.get('NEXORA_SECRET_KEY', '')
@@ -13,6 +15,14 @@ if len(key) < 32 or key == 'change-this-before-production':
 from public_root import app
 app.config.update(SECRET_KEY=key, SESSION_COOKIE_HTTPONLY=True,
                   SESSION_COOKIE_SECURE=True, SESSION_COOKIE_SAMESITE='Lax')
+
+# Staging diagnostics: log only DNS success/failure, never credentials or IP addresses.
+for host in ('api.resend.com', 'example.com'):
+    try:
+        socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+        logging.warning('NEXORA_DNS_CHECK %s: OK', host)
+    except socket.gaierror as exc:
+        logging.warning('NEXORA_DNS_CHECK %s: FAILED (%s)', host, exc)
 
 # Explicit staging-only setup: migrate the single seeded placeholder admin to
 # the real, allowlisted mailbox and replace its known password with a random one.
