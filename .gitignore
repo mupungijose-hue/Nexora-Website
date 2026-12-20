@@ -1,0 +1,10 @@
+instance/*.db
+instance/*.db-*
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+static/uploads/
